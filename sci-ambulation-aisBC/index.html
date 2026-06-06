@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-Year Ambulation Calculator &middot; ISNCSCI worksheet &middot; Incomplete (AIS B/C) Traumatic SCI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f3ec; --card:#fffdf8; --ink:#1c2321; --muted:#6b746f; --line:#ddd6c8;
+  --teal:#0f5e57; --teal-soft:#caded9; --coral:#c1503a; --coral-soft:#f0d3cb; --amber:#c98a2b;
+  --shadow:0 1px 2px rgba(28,35,33,.04),0 12px 30px -16px rgba(28,35,33,.25);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;}
+body{background:var(--paper);background-image:radial-gradient(1100px 560px at 82% -10%, #efeadd 0%, transparent 60%);
+  color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;padding:0 0 70px;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px;}
+header{padding:42px 0 22px;border-bottom:1px solid var(--line);margin-bottom:26px;}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:600;}
+h1{font-family:"Spectral",Georgia,serif;font-weight:700;font-size:31px;line-height:1.13;margin:.3em 0 .15em;letter-spacing:-.01em;max-width:25ch;}
+.sub{color:var(--muted);font-size:14.5px;max-width:70ch;}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start;}
+@media(max-width:960px){.grid{grid-template-columns:1fr;}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:20px;}
+.section-title{font-family:"Spectral",serif;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);padding:16px 20px 4px;}
+.pad{padding:4px 20px 18px;}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;}
+.fld label{display:block;font-size:13px;font-weight:500;margin-bottom:3px;}
+.fld .hint{color:var(--muted);font-size:11px;font-weight:400;}
+input[type=number],select{width:100%;font-family:"IBM Plex Sans",sans-serif;font-size:13.5px;color:var(--ink);
+  background:#fbf9f3;border:1px solid var(--line);border-radius:7px;padding:7px 9px;}
+input[type=number]{font-family:"IBM Plex Mono",monospace;text-align:right;}
+input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft);}
+table.ws{border-collapse:collapse;width:100%;font-size:12.5px;}
+table.ws th{font-weight:600;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;padding:4px 4px;text-align:center;border-bottom:1px solid var(--line);}
+table.ws td{padding:2px 3px;text-align:center;border-bottom:1px solid #efe9da;}
+table.ws td.lvl{text-align:left;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink);white-space:nowrap;}
+table.ws td.mus{text-align:left;color:var(--muted);font-size:11px;}
+select.sc{padding:3px 2px;font-family:"IBM Plex Mono",monospace;text-align:center;border-radius:6px;min-width:42px;font-size:12.5px;}
+.ws-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;}
+@media(max-width:560px){.ws-cols{grid-template-columns:1fr;}.row3{grid-template-columns:1fr;}}
+.totals{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 18px;}
+.chip{background:#f1ede2;border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:12px;color:var(--muted);}
+.chip b{display:block;font-family:"IBM Plex Mono",monospace;font-size:17px;color:var(--ink);font-weight:600;}
+.side{position:sticky;top:16px;}
+.fig{display:flex;gap:6px;justify-content:center;padding:14px 10px 4px;}
+.figcol{text-align:center;}
+.figcol h4{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 4px;font-weight:600;}
+.legend{display:flex;gap:12px;justify-content:center;font-size:10.5px;color:var(--muted);padding:2px 0 12px;flex-wrap:wrap;}
+.lg{display:inline-flex;align-items:center;gap:4px;}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block;}
+.result .inner{padding:8px 20px 18px;text-align:center;border-top:1px solid var(--line);}
+.gaugewrap{position:relative;width:240px;margin:2px auto 0;}
+.prob{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:44px;line-height:1;letter-spacing:-.02em;margin-top:-52px;}
+.prob span{font-size:20px;color:var(--muted);}
+.problabel{font-size:12px;color:var(--muted);margin-top:7px;}
+.band{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding:5px 12px;border-radius:999px;}
+.raw{font-size:11px;color:var(--muted);font-family:"IBM Plex Mono",monospace;margin-top:10px;}
+.contrib{border-top:1px solid var(--line);padding:14px 20px 18px;}
+.contrib h3{font-family:"Spectral",serif;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);margin:0 0 3px;}
+.contrib p.k{font-size:11px;color:var(--muted);margin:0 0 12px;}
+.bar .rw{display:flex;align-items:center;font-size:12px;margin:7px 0;}
+.bar .nm{flex:0 0 47%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px;}
+.track{flex:1;position:relative;height:15px;}
+.track .mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--line);}
+.track .fill{position:absolute;top:2px;height:11px;border-radius:3px;}
+.track .fill.pos{background:var(--teal);left:50%;}
+.track .fill.neg{background:var(--coral);right:50%;}
+.val{flex:0 0 46px;text-align:right;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);}
+.toolbar{display:flex;gap:8px;padding:0 20px 16px;}
+.btn{font-size:12px;border:1px solid var(--line);background:#f1ede2;color:var(--ink);border-radius:7px;padding:6px 11px;cursor:pointer;font-family:inherit;}
+.btn:hover{border-color:var(--teal);color:var(--teal);}
+footer{margin-top:26px;color:var(--muted);font-size:12px;line-height:1.6;}
+.disclaim{background:#fdf6ee;border:1px solid var(--coral-soft);border-left:3px solid var(--coral);border-radius:10px;padding:13px 15px;color:#7a3f31;font-size:12.5px;margin-bottom:16px;}
+.meta b{color:var(--ink);font-weight:600;}
+circle.mk{cursor:default;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Prognostic model &middot; ISNCSCI worksheet &middot; Research use only</div>
+  <h1>One-Year Home Ambulation After Incomplete (AIS B/C) Traumatic SCI</h1>
+  <div class="sub">Enter the rehabilitation-admission ISNCSCI examination below. Motor and sensory subscores are computed automatically and feed an interpretable, <b>race-free</b> elastic-net model estimating the probability of independent ambulation (&ge;150&nbsp;ft) at one year. The body maps color-code the examination as you enter it.</div>
+</header>
+
+<div class="grid">
+  <div>
+    <div class="card">
+      <div class="section-title">Patient &amp; injury</div>
+      <div class="pad"><div class="row3" id="patient-fields"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">ISNCSCI motor (key muscles, 0&ndash;5)</div>
+      <div class="pad"><table class="ws" id="motor-table"></table></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">ISNCSCI sensory (dermatomes, 0&ndash;2)</div>
+      <div class="pad"><div class="ws-cols"><table class="ws" id="sensory-a"></table><table class="ws" id="sensory-b"></table></div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Sacral examination</div>
+      <div class="pad"><div class="row3" id="sacral-fields"></div></div>
+      <div class="toolbar">
+        <button class="btn" id="btn-normal">Set exam to normal</button>
+        <button class="btn" id="btn-clear">Set motor &amp; sensory to 0</button>
+      </div>
+      <div class="totals" id="totals"></div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="card">
+      <div class="section-title">Examination map</div>
+      <div class="fig">
+        <div class="figcol"><h4>Dermatomes &middot; sensory</h4>
+          <svg id="svg-sens" viewBox="0 0 140 320" width="156" height="356" aria-label="Dermatome sensory map"></svg></div>
+        <div class="figcol"><h4>Myotomes &middot; motor</h4>
+          <svg id="svg-mot" viewBox="0 0 140 320" width="156" height="356" aria-label="Myotome motor map"></svg></div>
+      </div>
+      <div class="legend">
+        <span class="lg"><span class="sw" style="background:#c1503a"></span>absent</span>
+        <span class="lg"><span class="sw" style="background:#d2963f"></span>impaired</span>
+        <span class="lg"><span class="sw" style="background:#2f7d57"></span>normal</span>
+        <span class="lg"><span class="sw" style="background:#d8d2c4"></span>untested</span>
+      </div>
+
+      <div class="result"><div class="inner">
+        <div class="gaugewrap">
+          <svg id="gauge" viewBox="0 0 240 142" width="240" height="142" aria-hidden="true"></svg>
+          <div class="prob" id="prob">--<span>%</span></div>
+        </div>
+        <div class="problabel">predicted probability of walking 150&nbsp;ft independently at 1&nbsp;year</div>
+        <div><span class="band" id="band"></span></div>
+        <div class="raw" id="raw"></div>
+      </div></div>
+
+      <div class="contrib">
+        <h3>What drives this estimate</h3>
+        <p class="k">Per-predictor contribution to the log-odds, relative to the model baseline.</p>
+        <div id="bars"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="disclaim"><b>Not for clinical decision-making.</b> Research prototype; no independent external validation or regulatory review. The body maps are schematic, not an anatomical dermatome chart, and the tool does not perform full ISNCSCI classification (enter the neurological level and AIS grade from your own classification). Do not use to direct individual care.</div>
+  <div class="meta"><b>Model.</b> Elastic-net penalized logistic regression (engineered predictor set; race/ethnicity excluded) with global recalibration on out-of-fold predictions; NSCISC public-use data (AIS B/C at rehabilitation admission; n&nbsp;=&nbsp;2224); out-of-fold AUROC&nbsp;0.832. Coefficients = eTable&nbsp;3; predictor definitions = eTable&nbsp;2. Computation runs entirely in your browser; no data is transmitted.</div>
+</footer>
+</div>
+
+<script>
+const MODEL = {"numeric": [{"name": "age", "label": "Age", "unit": "years", "min": 0, "max": 110, "default": 40, "mean": 42.698291366906474, "scale": 17.523045636405133, "coef": -0.43930467538112283}, {"name": "motor_total", "label": "Total motor score (ISNCSCI)", "unit": "0\u2013100", "min": 0, "max": 100, "default": 50, "mean": 36.240107913669064, "scale": 20.60114744977443, "coef": 0.0910884000710334}, {"name": "sensory_lt", "label": "Light-touch sensory score", "unit": "0\u2013112", "min": 0, "max": 112, "default": 70, "mean": 68.25433157672694, "scale": 25.65989487110825, "coef": 0.3885527576614288}, {"name": "sensory_pp", "label": "Pinprick sensory score", "unit": "0\u2013112", "min": 0, "max": 112, "default": 60, "mean": 54.08548058655488, "scale": 27.95903616030521, "coef": 0.2768526418842717}, {"name": "lems", "label": "Lower-extremity motor score (LEMS)", "unit": "0\u201350", "min": 0, "max": 50, "default": 20, "mean": 8.447392086330936, "scale": 10.380309702977149, "coef": 0.7838194668588265}, {"name": "uems", "label": "Upper-extremity motor score (UEMS)", "unit": "0\u201350", "min": 0, "max": 50, "default": 25, "mean": 27.792715827338128, "scale": 18.447395582449058, "coef": 0.0}, {"name": "acute_los_days", "label": "Acute-care length of stay", "unit": "days", "min": 0, "max": 365, "default": 10, "mean": 14.836129561661783, "scale": 12.41651421153443, "coef": -0.3197309060371371}], "categorical": [{"name": "sex", "label": "Sex", "default": "1", "options": [{"value": "1", "label": "Male"}, {"value": "2", "label": "Female"}], "coef": {"1": 0.051288826685246695, "2": -0.040023275714797905, "3": 0.0}}, {"name": "ais", "label": "AIS grade", "default": "B", "options": [{"value": "B", "label": "AIS B"}, {"value": "C", "label": "AIS C"}], "coef": {"B": -0.40014302631751697, "C": 0.3394931873359939}}, {"name": "neuro_level", "label": "Neurological level of injury", "default": "C05", "options": [{"value": "C01", "label": "C1"}, {"value": "C02", "label": "C2"}, {"value": "C03", "label": "C3"}, {"value": "C04", "label": "C4"}, {"value": "C05", "label": "C5"}, {"value": "C06", "label": "C6"}, {"value": "C07", "label": "C7"}, {"value": "C08", "label": "C8"}, {"value": "T01", "label": "T1"}, {"value": "T02", "label": "T2"}, {"value": "T03", "label": "T3"}, {"value": "T04", "label": "T4"}, {"value": "T05", "label": "T5"}, {"value": "T06", "label": "T6"}, {"value": "T07", "label": "T7"}, {"value": "T08", "label": "T8"}, {"value": "T09", "label": "T9"}, {"value": "T10", "label": "T10"}, {"value": "T11", "label": "T11"}, {"value": "T12", "label": "T12"}, {"value": "L01", "label": "L1"}, {"value": "L02", "label": "L2"}, {"value": "L03", "label": "L3"}, {"value": "L04", "label": "L4"}, {"value": "S02", "label": "S2"}], "coef": {"C01": 0.0, "C02": 0.0, "C03": 0.0, "C04": -0.19318214364463243, "C05": 0.0, "C06": 0.12309626137013405, "C07": 0.0, "C08": 0.0, "L01": 0.13008124457984488, "L02": 0.00885483590199083, "L03": 0.0, "L04": 0.0, "S02": 0.0, "T01": 0.0, "T02": 0.0, "T03": 0.0, "T04": 0.0, "T05": 0.0, "T06": 0.0, "T07": 0.0, "T08": 0.0, "T09": 0.0, "T10": 0.0, "T11": 0.0, "T12": 0.0}}, {"name": "etiology", "label": "Injury etiology (NSCISC code)", "default": "1.0", "options": [{"value": "1.0", "label": "Auto accident (car, truck, bus)"}, {"value": "30.0", "label": "Fall (slip / trip / jump; not assault)"}, {"value": "10.0", "label": "Gunshot wound"}, {"value": "2.0", "label": "Motorcycle accident"}, {"value": "8.0", "label": "Bicycle"}, {"value": "29.0", "label": "Surfing"}, {"value": "__other__", "label": "Any other cause (does not change the estimate)"}], "coef": {"1.0": -0.010593972546079931, "10.0": -0.08269945062309111, "11.0": 0.0, "12.0": 0.0, "2.0": 0.2429529359547334, "20.0": 0.0, "21.0": 0.0, "22.0": 0.0, "23.0": 0.0, "24.0": 0.0, "25.0": 0.0, "26.0": 0.0, "27.0": 0.0, "28.0": 0.0, "29.0": 0.058887190649542905, "3.0": 0.0, "30.0": -0.1018123395465982, "31.0": 0.0, "4.0": 0.0, "40.0": 0.0, "5.0": 0.0, "50.0": 0.0, "60.0": 0.0, "7.0": 0.0, "70.0": 0.0, "71.0": 0.0, "72.0": 0.0, "74.0": 0.0, "75.0": 0.0, "76.0": 0.0, "77.0": 0.0, "8.0": 0.38239046355244827, "9.0": 0.0}, "hint": "Only these causes carry a distinct model weight (NSCISC data-dictionary labels). Any other cause \u2014 diving, pedestrian, medical/surgical, and so on \u2014 behaves identically under \u201cAny other cause.\u201d"}, {"name": "vert_injury", "label": "Vertebral (bony) injury", "default": "1.0", "options": [{"value": "1.0", "label": "Present"}, {"value": "0.0", "label": "Absent"}], "coef": {"0.0": -0.025633795251127262, "1.0": 0.0}}, {"name": "sacral_vac", "label": "Voluntary anal contraction", "default": "0.0", "options": [{"value": "1.0", "label": "Present"}, {"value": "0.0", "label": "Absent"}], "coef": {"0.0": 0.0, "1.0": 0.0}}, {"name": "sacral_dap", "label": "Deep anal pressure", "default": "1.0", "options": [{"value": "1.0", "label": "Present"}, {"value": "0.0", "label": "Absent"}], "coef": {"0.0": 0.0, "1.0": 0.0}}], "intercept": -0.3394003934798462, "recal_intercept": 0.0035625000000000014, "recal_slope": 0.9868286132812504};
+function sigmoid(x){return 1/(1+Math.exp(-x));}
+
+// ---- ISNCSCI structure ----
+const UE = ["C5","C6","C7","C8","T1"], LE = ["L2","L3","L4","L5","S1"];
+const MUSCLE = {C5:"Elbow flexors",C6:"Wrist extensors",C7:"Elbow extensors",C8:"Finger flexors",T1:"Finger abductors",
+  L2:"Hip flexors",L3:"Knee extensors",L4:"Ankle dorsiflexors",L5:"Long toe extensors",S1:"Ankle plantarflexors"};
+const DERM = ["C2","C3","C4","C5","C6","C7","C8","T1","T2","T3","T4","T5","T6","T7","T8","T9","T10","T11","T12","L1","L2","L3","L4","L5","S1","S2","S3","S4_5"];
+const DERM_LABEL = d => d==="S4_5" ? "S4-5" : d;
+
+// ---- positions on 140x320 body ----
+const MID = {C2:[70,8],C3:[70,30],C4:[70,44],T2:[70,56],T3:[70,67],T4:[70,78],T5:[70,89],T6:[70,100],T7:[70,110],
+  T8:[70,120],T9:[70,130],T10:[70,140],T11:[70,150],T12:[70,158],L1:[70,166],S2:[70,176],S3:[70,184],S4_5:[70,193]};
+const ARM = {C5:[[40,60],[100,60]],C6:[[34,88],[106,88]],C7:[[30,116],[110,116]],C8:[[37,138],[103,138]],T1:[[46,92],[94,92]]};
+const LEG = {L2:[[60,180],[80,180]],L3:[[58,214],[82,214]],L4:[[56,248],[84,248]],L5:[[61,294],[79,294]],S1:[[52,300],[88,300]]};
+const MYO_POS = {C5:[[40,62],[100,62]],C6:[[34,90],[106,90]],C7:[[30,116],[110,116]],C8:[[37,138],[103,138]],T1:[[46,140],[94,140]],
+  L2:[[60,182],[80,182]],L3:[[58,216],[82,216]],L4:[[56,250],[84,250]],L5:[[61,294],[79,294]],S1:[[52,300],[88,300]]};
+
+// ---- color ----
+function lerp(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t));}
+function rgb(c){return "rgb("+c[0]+","+c[1]+","+c[2]+")";}
+function scaleColor(x,max){ // x in 0..max -> red..amber..green; null -> gray
+  if(x===null||isNaN(x)) return "#d8d2c4";
+  const t=Math.max(0,Math.min(1,x/max));
+  const c = t<0.5 ? lerp([193,80,58],[210,150,63], t/0.5) : lerp([210,150,63],[47,125,87],(t-0.5)/0.5);
+  return rgb(c);
+}
+
+// ---- build selects ----
+function opt(v,l,sel){return `<option value="${v}"${v===sel?" selected":""}>${l}</option>`;}
+function scoreSelect(id,maxv,dflt){
+  let o="";for(let i=0;i<=maxv;i++)o+=opt(String(i),String(i),String(dflt));
+  return `<select class="sc" id="${id}">${o}</select>`;
+}
+
+// patient & injury fields (age, acute LOS from numeric; sex/ais/neuro/etiology/vert from categorical)
+const numById = {};
+function buildPatient(){
+  const wrap=document.getElementById("patient-fields");
+  const numFields = MODEL.numeric.filter(f=>["age","acute_los_days"].includes(f.name));
+  numFields.forEach(f=>{
+    const d=document.createElement("div");d.className="fld";
+    d.innerHTML=`<label>${f.label} <span class="hint">${f.unit}</span></label>
+      <input type="number" id="f_${f.name}" min="${f.min}" max="${f.max}" step="1" value="${f.default}">`;
+    wrap.appendChild(d);
+  });
+  const order=["sex","ais","neuro_level","etiology","vert_injury"];
+  order.forEach(name=>{
+    const f=MODEL.categorical.find(c=>c.name===name);
+    const d=document.createElement("div");d.className="fld";
+    d.innerHTML=`<label>${f.label}</label><select id="c_${f.name}">${f.options.map(o=>opt(o.value,o.label,f.default)).join("")}</select>${f.hint?`<div class="hint" style="margin-top:5px;line-height:1.35">${f.hint}</div>`:""}`;
+    wrap.appendChild(d);
+  });
+}
+function buildSacral(){
+  const wrap=document.getElementById("sacral-fields");
+  ["sacral_vac","sacral_dap"].forEach(name=>{
+    const f=MODEL.categorical.find(c=>c.name===name);
+    const d=document.createElement("div");d.className="fld";
+    d.innerHTML=`<label>${f.label}</label><select id="c_${f.name}">${f.options.map(o=>opt(o.value,o.label,f.default)).join("")}</select>`;
+    wrap.appendChild(d);
+  });
+}
+
+function buildMotor(){
+  const t=document.getElementById("motor-table");
+  let h=`<tr><th style="text-align:left">Level</th><th style="text-align:left">Key muscle</th><th>Right</th><th>Left</th></tr>`;
+  [...UE,...LE].forEach(lvl=>{
+    h+=`<tr><td class="lvl">${lvl}</td><td class="mus">${MUSCLE[lvl]}</td>
+      <td>${scoreSelect("m_"+lvl+"_R",5,3)}</td><td>${scoreSelect("m_"+lvl+"_L",5,3)}</td></tr>`;
+  });
+  t.innerHTML=h;
+}
+function sensoryRows(list){
+  let h=`<tr><th style="text-align:left">Derm.</th><th>R&nbsp;LT</th><th>L&nbsp;LT</th><th>R&nbsp;PP</th><th>L&nbsp;PP</th></tr>`;
+  list.forEach(d=>{
+    h+=`<tr><td class="lvl">${DERM_LABEL(d)}</td>
+      <td>${scoreSelect("s_"+d+"_RLT",2,2)}</td><td>${scoreSelect("s_"+d+"_LLT",2,2)}</td>
+      <td>${scoreSelect("s_"+d+"_RPP",2,2)}</td><td>${scoreSelect("s_"+d+"_LPP",2,2)}</td></tr>`;
+  });
+  return h;
+}
+function buildSensory(){
+  const half=Math.ceil(DERM.length/2);
+  document.getElementById("sensory-a").innerHTML=sensoryRows(DERM.slice(0,half));
+  document.getElementById("sensory-b").innerHTML=sensoryRows(DERM.slice(half));
+}
+
+// ---- compute totals ----
+const v = id => { const e=document.getElementById(id); return e?parseInt(e.value,10):0; };
+function computeTotals(){
+  let uems=0,lems=0,lt=0,pp=0;
+  UE.forEach(l=>uems+=v("m_"+l+"_R")+v("m_"+l+"_L"));
+  LE.forEach(l=>lems+=v("m_"+l+"_R")+v("m_"+l+"_L"));
+  DERM.forEach(d=>{lt+=v("s_"+d+"_RLT")+v("s_"+d+"_LLT");pp+=v("s_"+d+"_RPP")+v("s_"+d+"_LPP");});
+  return {uems,lems,motor_total:uems+lems,sensory_lt:lt,sensory_pp:pp};
+}
+
+// ---- body silhouette + markers ----
+function silhouette(){
+  return `<g fill="#ece6d8" stroke="#d8d2c4" stroke-width="1">
+    <ellipse cx="70" cy="24" rx="15" ry="17"/>
+    <rect x="64" y="38" width="12" height="8"/>
+    <path d="M52,50 C52,42 88,42 88,50 L90,150 C90,162 50,162 50,150 Z"/>
+    <rect x="29" y="52" width="13" height="92" rx="6"/>
+    <rect x="98" y="52" width="13" height="92" rx="6"/>
+    <rect x="52" y="158" width="16" height="150" rx="7"/>
+    <rect x="72" y="158" width="16" height="150" rx="7"/></g>`;
+}
+function mk(x,y,fill,title,r){return `<circle class="mk" cx="${x}" cy="${y}" r="${r||5.4}" fill="${fill}" stroke="#000000" stroke-width="0"><title>${title}</title></circle>`;}
+
+function drawSensory(){
+  let s=silhouette();
+  DERM.forEach(d=>{
+    if(MID[d]){
+      const avg=(v("s_"+d+"_RLT")+v("s_"+d+"_LLT")+v("s_"+d+"_RPP")+v("s_"+d+"_LPP"))/4;
+      s+=`<circle class="mk" cx="${MID[d][0]}" cy="${MID[d][1]}" r="5" fill="${scaleColor(avg,2)}"><title>${DERM_LABEL(d)} (avg ${avg.toFixed(1)}/2)</title></circle>`;
+    } else {
+      const pos = ARM[d]||LEG[d];
+      const R=(v("s_"+d+"_RLT")+v("s_"+d+"_RPP"))/2, L=(v("s_"+d+"_LLT")+v("s_"+d+"_LPP"))/2;
+      s+=`<circle class="mk" cx="${pos[0][0]}" cy="${pos[0][1]}" r="5" fill="${scaleColor(R,2)}"><title>${DERM_LABEL(d)} R (${R.toFixed(1)}/2)</title></circle>`;
+      s+=`<circle class="mk" cx="${pos[1][0]}" cy="${pos[1][1]}" r="5" fill="${scaleColor(L,2)}"><title>${DERM_LABEL(d)} L (${L.toFixed(1)}/2)</title></circle>`;
+    }
+  });
+  document.getElementById("svg-sens").innerHTML=s;
+}
+function drawMotor(){
+  let s=silhouette();
+  [...UE,...LE].forEach(l=>{
+    const pos=MYO_POS[l], R=v("m_"+l+"_R"), L=v("m_"+l+"_L");
+    s+=`<circle class="mk" cx="${pos[0][0]}" cy="${pos[0][1]}" r="6" fill="${scaleColor(R,5)}"><title>${l} ${MUSCLE[l]} R (${R}/5)</title></circle>`;
+    s+=`<circle class="mk" cx="${pos[1][0]}" cy="${pos[1][1]}" r="6" fill="${scaleColor(L,5)}"><title>${l} ${MUSCLE[l]} L (${L}/5)</title></circle>`;
+  });
+  document.getElementById("svg-mot").innerHTML=s;
+}
+
+// ---- gauge ----
+function polar(cx,cy,r,deg){const a=(deg-180)*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+function arc(cx,cy,r,a0,a1){const [x0,y0]=polar(cx,cy,r,a0),[x1,y1]=polar(cx,cy,r,a1);const big=(a1-a0)<=180?0:1;return `M ${x0} ${y0} A ${r} ${r} 0 ${big} 1 ${x1} ${y1}`;}
+function drawGauge(p){
+  const cx=120,cy=120,r=96,g=document.getElementById("gauge"),ang=p*180;
+  let s=`<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c1503a"/><stop offset="0.5" stop-color="#c98a2b"/><stop offset="1" stop-color="#0f5e57"/></linearGradient></defs>`;
+  s+=`<path d="${arc(cx,cy,r,0,180)}" stroke="#e7e0d1" stroke-width="15" fill="none" stroke-linecap="round"/>`;
+  s+=`<path d="${arc(cx,cy,r,0,Math.max(0.6,ang))}" stroke="url(#gg)" stroke-width="15" fill="none" stroke-linecap="round"/>`;
+  const [nx,ny]=polar(cx,cy,r-18,ang);
+  s+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#1c2321" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#1c2321"/>`;
+  s+=`<text x="22" y="136" font-size="9" fill="#6b746f" font-family="IBM Plex Mono">0%</text><text x="200" y="136" font-size="9" fill="#6b746f" font-family="IBM Plex Mono">100%</text>`;
+  g.innerHTML=s;
+}
+
+// ---- predict ----
+function numericValue(name){
+  if(name==="age"||name==="acute_los_days"){const e=document.getElementById("f_"+name);let x=parseFloat(e.value);return isNaN(x)?0:x;}
+  return computeTotals()[name];
+}
+function predict(){
+  let lp=MODEL.intercept; const contribs=[];
+  MODEL.numeric.forEach(f=>{
+    const x=numericValue(f.name); const z=(x-f.mean)/f.scale; const c=f.coef*z;
+    lp+=c; if(Math.abs(f.coef)>1e-9) contribs.push({name:f.label.replace(/ \(.*\)/,""),v:c});
+  });
+  MODEL.categorical.forEach(f=>{
+    const val=document.getElementById("c_"+f.name).value; const coef=f.coef[val]||0; lp+=coef;
+    if(Math.abs(coef)>1e-9){const o=f.options.find(o=>o.value===val);contribs.push({name:f.label.replace(/ \(.*\)/,"")+": "+(o?o.label:val),v:coef});}
+  });
+  const p_raw=sigmoid(lp), prc=Math.min(1-1e-6,Math.max(1e-6,p_raw));
+  const p_cal=sigmoid(MODEL.recal_intercept+MODEL.recal_slope*Math.log(prc/(1-prc)));
+  renderResult(p_cal,p_raw,contribs);
+}
+function renderResult(p,p_raw,contribs){
+  drawGauge(p);
+  document.getElementById("prob").innerHTML=(p*100).toFixed(1)+'<span>%</span>';
+  const band=document.getElementById("band");let txt,bg,fg;
+  if(p<0.25){txt="Low probability";bg="#f0d3cb";fg="#8a3422";}
+  else if(p<0.5){txt="Below even";bg="#f3e4c8";fg="#7a5212";}
+  else if(p<0.75){txt="Above even";bg="#dcebd9";fg="#3c5a1f";}
+  else{txt="High probability";bg="#caded9";fg="#0f5e57";}
+  band.textContent=txt;band.style.background=bg;band.style.color=fg;
+  document.getElementById("raw").textContent="raw "+(p_raw*100).toFixed(1)+"% \u00b7 recalibrated "+(p*100).toFixed(1)+"%";
+  contribs.sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
+  const top=contribs.slice(0,8),maxv=Math.max(0.2,...top.map(c=>Math.abs(c.v)));
+  document.getElementById("bars").innerHTML=top.map(c=>{
+    const w=(Math.abs(c.v)/maxv)*50,pos=c.v>=0;
+    return `<div class="bar"><div class="rw"><span class="nm" title="${c.name}">${c.name}</span>
+      <span class="track"><span class="mid"></span><span class="fill ${pos?'pos':'neg'}" style="width:${w}%"></span></span>
+      <span class="val">${pos?'+':'\u2212'}${Math.abs(c.v).toFixed(2)}</span></div></div>`;
+  }).join("");
+}
+
+function renderTotals(){
+  const t=computeTotals();
+  const items=[["UEMS",t.uems,"/ 50"],["LEMS",t.lems,"/ 50"],["Motor total",t.motor_total,"/ 100"],
+    ["Light touch",t.sensory_lt,"/ 112"],["Pinprick",t.sensory_pp,"/ 112"]];
+  document.getElementById("totals").innerHTML=items.map(([k,val,mx])=>`<div class="chip">${k}<b>${val} <span style="font-size:11px;color:var(--muted)">${mx}</span></b></div>`).join("");
+}
+function updateAll(){renderTotals();drawSensory();drawMotor();predict();}
+
+function setAll(motor,sens){
+  [...UE,...LE].forEach(l=>{document.getElementById("m_"+l+"_R").value=motor;document.getElementById("m_"+l+"_L").value=motor;});
+  DERM.forEach(d=>["RLT","LLT","RPP","LPP"].forEach(k=>{document.getElementById("s_"+d+"_"+k).value=sens;}));
+  updateAll();
+}
+
+// ---- init ----
+buildPatient();buildSacral();buildMotor();buildSensory();
+document.getElementById("btn-normal").addEventListener("click",()=>setAll(5,2));
+document.getElementById("btn-clear").addEventListener("click",()=>setAll(0,0));
+document.addEventListener("input",updateAll);
+updateAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "model": "AIS B/C rehab engineered (race-blind)",
+  "predictors_numeric": [
+    "age",
+    "motor_total",
+    "sensory_lt",
+    "sensory_pp",
+    "lems",
+    "uems",
+    "acute_los_days"
+  ],
+  "predictors_categorical": [
+    "sex",
+    "etiology",
+    "vert_injury",
+    "ais",
+    "neuro_level",
+    "sacral_vac",
+    "sacral_dap"
+  ],
+  "tuned_hyperparams": {
+    "clf__C": 0.1,
+    "clf__l1_ratio": 0.5
+  },
+  "calibration_intercept": 0.0035625000000000014,
+  "calibration_slope": 0.9868286132812504,
+  "calibration_fit_source": "OOF predictions from 5-fold outer CV with inner tuning"
+}

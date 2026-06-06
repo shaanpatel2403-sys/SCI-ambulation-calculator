@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or model, please cite the accompanying article."
+title: "Interpretable race-free model for one-year home ambulation after incomplete (AIS B/C) traumatic SCI"
+type: software
+authors:
+  - family-names: Patel
+    given-names: Shaan
+  - family-names: Nischal
+    given-names: N
+  - family-names: Hines
+    given-names: K
+  - family-names: Jallo
+    given-names: J
+  - family-names: Harrop
+    given-names: J S
+  - family-names: Prasad
+    given-names: A
+license: MIT
+preferred-citation:
+  type: article
+  title: "Development and temporal validation of an interpretable model for one-year home ambulation after incomplete (AIS B/C) traumatic spinal cord injury: clinical utility and equity"
+  authors:
+    - family-names: Patel
+      given-names: Shaan
+  year: 2026   # update to publication year
+  journal: "TBD"   # update to publication venue
+  doi: "TBD"       # update on acceptance
